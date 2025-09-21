@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flores Amarillas para Mi Mejor Amiga 💛</title>
+  <style>
+    body {
+      font-family: "Arial", sans-serif;
+      text-align: center;
+      background: #fff8e7;
+      color: #333;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    .container {
+      margin-top: 40px;
+      padding: 0 15px;
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      color: #e3a600;
+      font-size: 2rem;
+    }
+
+    p {
+      font-size: 1.1rem;
+    }
+
+    img {
+      width: 100%;
+      max-width: 280px;
+      border-radius: 15px;
+      margin: 20px auto;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      display: block;
+    }
+
+    button {
+      background: #ffd700;
+      color: #333;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 30px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ffbf00;
+      transform: scale(1.05);
+    }
+
+    /* Textos flotantes */
+    .floating-text {
+      position: absolute;
+      font-size: 18px;
+      color: #ff4081;
+      font-weight: bold;
+      animation: floatUp 3s linear forwards;
+      opacity: 0.9;
+      white-space: nowrap;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-200px);
+        opacity: 0;
+      }
+    }
+
+    /* Responsividad */
+    @media (max-width: 768px) {
+      h1 { font-size: 1.8rem; }
+      p { font-size: 1rem; }
+      button {
+        width: 90%;
+        max-width: 300px;
+        font-size: 1rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      h1 { font-size: 1.5rem; }
+      p { font-size: 0.95rem; }
+      .floating-text { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>💛 Para ti, mi mejor amiga 💛</h1>
+    <p id="mensaje">Tengo algo especial para ti...</p>
+    <img id="imagen" src="1.jpg" alt="Sorpresa">
+    <br>
+    <button id="boton">Haz clic aquí 💛</button>
+  </div>
+
+  <script>
+    const mensajes = [
+      "Gracias por ser mi mejor amiga 💕",
+      "Eres alguien muy especial para mí 🌸",
+      "Siempre estás en mis mejores recuerdos ✨",
+      "Tu amistad ilumina mis días 🌞",
+      "Aquí tienes tus flores amarillas 💛 porque nuestra amistad es única 🌼"
+    ];
+
+    const imagenes = [
+      "1.jpg",
+      "2.jpg",
+      "3.webp", 
+      "4.webp", 
+      "flores amarillas.webp"
+    ];
+
+    let index = 0;
+    const mensajeEl = document.getElementById("mensaje");
+    const imagenEl = document.getElementById("imagen");
+    const botonEl = document.getElementById("boton");
+
+    function crearTextoFlotante(texto) {
+      const span = document.createElement("span");
+      span.className = "floating-text";
+      span.textContent = texto;
+      document.body.appendChild(span);
+
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = window.innerHeight - 100;
+      span.style.left = `${x}px`;
+      span.style.top = `${y}px`;
+
+      setTimeout(() => {
+        span.remove();
+      }, 3000);
+    }
+
+    botonEl.addEventListener("click", () => {
+      index++;
+      if (index < mensajes.length) {
+        mensajeEl.textContent = mensajes[index];
+        imagenEl.src = imagenes[index];
+        crearTextoFlotante("sigue 💛");
+
+        if (index === mensajes.length - 1) {
+          botonEl.textContent = "💛 Ver tus flores 💛";
+        }
+      } else {
+        botonEl.style.display = "none";
+        for (let i = 0; i < 20; i++) {
+          setTimeout(() => crearTextoFlotante("te quiero 💕"), i * 300);
+        }
+      }
+    });
+  </script>
+</body>
+</html>
